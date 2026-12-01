@@ -1,8 +1,10 @@
-FROM maven:3.9-eclipse-temurin-17 AS build
-COPY  . /srinu
-WORKDIR  /srinu
-FROM eclipse-temurin:17-jdk-alpine AS runtime
+FROM maven:3.9.11-eclipse-temurin-17-alpine AS build
+ADD . /Appjava
+WORKDIR /Appjava
+#RUN mvn package -DskipTests
+
+FROM eclipse-temurin:17-jre AS runtime
+COPY --from=build /Appjava/target/*.jar /devops/spring.jar
 WORKDIR /devops
-COPY --from=build /spring-petclinic/target/*.jar /devops/dev.jar
 EXPOSE 8080
-CMD ["java", "-jar", "dev.jar"]
+CMD ["java", "-jar", "spring.jar"]
