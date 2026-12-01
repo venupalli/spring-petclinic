@@ -179,7 +179,12 @@
       <scope>test</scope>
     </dependency>
   </dependencies>
-
+  <distributionManagement>
+    <repository>
+        <id>nexus-releases</id>
+        <url>http://32.237.91.202:32768/repository/maven-releases/</url>
+    </repository>
+</distributionManagement>
   <build>
     <plugins>
       <plugin>
@@ -231,12 +236,7 @@
             <version>${nohttp-checkstyle.version}</version>
           </dependency>
         </dependencies>
-        <distributionManagement>
-    <repository>
-        <id>nexus-releases</id>
-        <url>http://32.237.91.202:32768/repository/maven-releases/</url>
-    </repository>
-</distributionManagement>
+    
         <executions>
           <execution>
             <id>nohttp-checkstyle-validation</id>
